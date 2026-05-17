@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Product Dashboard</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0f1220;
+  color:#fff;
+}
+
+header{
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#151933;
+}
+header h1{color:#4e8cff;margin:0;}
+
+.cart-icon{
+  cursor:pointer;
+  font-size:22px;
+  position:relative;
+}
+.cart-count{
+  position:absolute;
+  top:-8px;
+  right:-10px;
+  background:#ff5252;
+  border-radius:50%;
+  padding:2px 7px;
+  font-size:12px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:30px;
+}
+
+input, textarea{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:none;
+  background:#1a1d27;
+  color:white;
+  font-size:16px;
+  margin-bottom:20px;
+}
+
+h2{
+  margin-top:50px;
+  color:#4e8cff;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.product-card{
+  background:#1a1d27;
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  transition:0.35s;
+}
+.product-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 30px rgba(78,140,255,.45);
+}
+.product-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:14px;
+}
+.price{color:#4e8cff;font-weight:bold;}
+.rating{color:gold;}
+
+.product-card button{
+  margin-top:auto;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#4e8cff;
+  color:white;
+  cursor:pointer;
+}
+.product-card button:hover{background:#6fa0ff;}
+
+.review-card{
+  background:#1a1d27;
+  padding:22px;
+  border-radius:16px;
+  transition:.3s;
+}
+.review-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 30px rgba(78,140,255,.4);
+}
+
+.cart-panel{
+  position:fixed;
+  right:-360px;
+  top:0;
+  width:340px;
+  height:100%;
+  background:#11142a;
+  padding:20px;
+  transition:.4s;
+}
+.cart-panel.active{right:0;}
+
+.cart-header{
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #333;
+  padding-bottom:10px;
+}
+
+.send-btn{
+  background:linear-gradient(135deg,#4e8cff,#7f5bff);
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+.send-btn:hover{transform:scale(1.05);}
+
+#error{
+  color:red;
+  display:none;
+  font-size:14px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#151933;
+  margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>E-Commerce Dashboard</h1>
+  <div class="cart-icon" onclick="toggleCart()">
+    🛒 <span class="cart-count" id="cartCount">0</span>
+  </div>
+</header>
+
+<div class="container">
+
+<input placeholder="🔍 Search products..." onkeyup="searchProducts()">
+
+<h2>Featured Products</h2>
+<div class="grid">
+  <div class="product-card">
+    <img src="images/headphones.jpg">
+    <h3>Wireless Headphones</h3>
+    <p class="rating">⭐ 4.5</p>
+    <p class="price">₹ 9,999</p>
+    <button onclick="addToCart('JBL Headphones',9999)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/speaker.jpg">
+    <h3>Bluetooth Speaker</h3>
+    <p class="rating">⭐ 4.1</p>
+    <p class="price">₹ 19,999</p>
+    <button onclick="addToCart('Marshall Speaker',19999)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/watch.jpg">
+    <h3>Apple Smart Watch</h3>
+    <p class="rating">⭐ 4.6</p>
+    <p class="price">₹ 19,499</p>
+    <button onclick="addToCart('Apple Watch',19499)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/macbook.jpg">
+    <h3>MacBook Air</h3>
+    <p class="rating">⭐ 4.8</p>
+    <p class="price">₹ 89,990</p>
+    <button onclick="addToCart('MacBook Air',89990)">Add to Cart</button>
+  </div>
+</div>
+
+<h2>🔥 Bestseller Products</h2>
+<div class="grid">
+  <div class="product-card">
+    <img src="images/dslr.jpg">
+    <h3>DSLR Camera</h3>
+    <p class="rating">⭐ 4.7</p>
+    <p class="price">₹ 27,999</p>
+    <button onclick="addToCart('DSLR Camera',27999)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/earbuds.jpg">
+    <h3>Wireless Earbuds</h3>
+    <p class="rating">⭐ 4.9</p>
+    <p class="price">₹ 5,299</p>
+    <button onclick="addToCart('Sony Earbuds',5299)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/controller.jpg">
+    <h3>Gaming Controller</h3>
+    <p class="rating">⭐ 4.4</p>
+    <p class="price">₹ 5,499</p>
+    <button onclick="addToCart('Gaming Controller',5499)">Add to Cart</button>
+  </div>
+</div>
+
+<h2>💬 What Our Customers Say</h2>
+<div class="grid" id="reviews"></div>
+
+<h2>📩 Contact Us</h2>
+<form onsubmit="submitForm(event)">
+  <input id="name" placeholder="Your Name">
+  <input id="email" placeholder="Your Email">
+  <textarea id="message" placeholder="Ask about products, delivery, or pricing"></textarea>
+  <button class="send-btn">Send Message</button>
+  <p id="error">All fields are required</p>
+</form>
+
+</div>
+
+<footer>© 2025 • Aayisha M Shaji</footer>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <span onclick="toggleCart()">✖</span>
+  </div>
+  <ul id="cartItems"></ul>
+  <p><b>Total: ₹ <span id="cartTotal">0</span></b></p>
+  <button class="send-btn" onclick="checkout()">Checkout</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
